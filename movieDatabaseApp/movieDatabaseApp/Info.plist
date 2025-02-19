@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>TMDB_API_KEY</key>
+	<string>6ed2a9692edb5e66a0066949b633c0bb</string>
+	<key>TMDB_READ_ACCESS_KEY</key>
+	<string>eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI2ZWQyYTk2OTJlZGI1ZTY2YTAwNjY5NDliNjMzYzBiYiIsIm5iZiI6MTczOTg5NDcxNy40NDQsInN1YiI6IjY3YjRhZmJkMjBhY2ZlYzRlY2UwZWIyNyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.t3pNaTpLWat582quVrDZA3BZHeJABXS0XUqRlghlykA</string>
+</dict>
+</plist>
