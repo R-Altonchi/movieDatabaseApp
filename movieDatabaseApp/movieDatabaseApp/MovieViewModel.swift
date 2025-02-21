@@ -15,6 +15,8 @@ class MovieViewModel: ObservableObject {
     @Published var popularMovies: [Movie] = []
     @Published var upcomingMovies: [Movie] = []
     @Published var topRatedMovies: [Movie] = []
+    @Published var searchResults: [Movie] = []
+    @Published var searchQuery: String = ""
     
     init(){
         
@@ -60,6 +62,35 @@ class MovieViewModel: ObservableObject {
                 print("Decoding error: \(error)")
             }
         }.resume()
+    }
+    func searchMovies(query: String) {
+        // info.plist
+        let apiKey = getAPIKey()
+        
+        guard let url = URL(string: "https://api.themoviedb.org/3/search/movie?include_adult=false&language=en-US&page=1&api_key=\(apiKey)&query=\(query)") else { return }
+        //Debugging
+        //print("Fetching movies for query: \(query)")
+        
+        let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
+        
+        // network requesting
+        URLSession.shared.dataTask(with: url) { data, response, error in
+            guard let data = data, error == nil else { return }
+            
+            do {
+                let movieResponse = try decoder.decode(MovieResponse.self, from: data)
+                DispatchQueue.main.async {
+                    // for ui updates
+                    self.searchResults = movieResponse.results
+                }
+            } catch {
+                print("Decoding error: \(error)")
+            }
+        }.resume()
+        
+        //Debugging
+        //print("search Completed")
     }
 }
 

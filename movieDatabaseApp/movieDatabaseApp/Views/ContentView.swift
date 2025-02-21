@@ -19,7 +19,12 @@ struct ContentView: View {
             .tabItem {
                 Label("", systemImage: "house.fill")
             }
-            
+            NavigationStack {
+                SearchView(viewModel: viewModel)
+            }
+            .tabItem {
+                Label("Search", systemImage: "magnifyingglass")
+            }
             // watch list
             NavigationStack {
                 // redirect to movieDetail upon click
@@ -35,6 +40,7 @@ struct ContentView: View {
             .tabItem {
                 Label("Favorites", systemImage: "heart.fill")
             }
+            
         }
     }
 }

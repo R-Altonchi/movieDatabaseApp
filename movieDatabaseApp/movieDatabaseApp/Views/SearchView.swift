@@ -1,0 +1,69 @@
+//
+//  SearchView.swift
+//  movieDatabaseApp
+//
+//  Created by Rafik Altonchi on 2025-02-21.
+//
+import SwiftUI
+
+struct SearchView: View {
+    @StateObject var viewModel = MovieViewModel()
+    @State private var searchText: String = ""
+    
+    // Define the layout of the grid Idk how many we should have I set it to 4 but this is changable
+    let columns = [
+        GridItem(.flexible()),
+        GridItem(.flexible()),
+        GridItem(.flexible()),
+        GridItem(.flexible())
+    ]
+    
+    var body: some View {
+        ScrollView(.vertical) {
+            VStack {
+                TextField("Search", text: $viewModel.searchQuery)
+                    .padding()
+                    .textFieldStyle(RoundedBorderTextFieldStyle())
+                //Couldn't find any more modern documentation on this i know it was deprecated, couldn't find anything new
+                    .onChange(of: viewModel.searchQuery) { newValue in
+                        viewModel.searchMovies(query: newValue)
+                    }
+                
+                // Use LazyVGrid to display movies in columns
+                LazyVGrid(columns: columns, spacing: 20) {
+                    ForEach(viewModel.searchResults, id: \.id) { movie in
+                        VStack {
+                            AsyncImage(url: URL(string: "https://image.tmdb.org/t/p/w500\(movie.posterPath ?? "")")) { image in
+                                image
+                                    .resizable()
+                                    .scaledToFill()
+                                    .frame(width: 75, height: 110)
+                                    .cornerRadius(10)
+                            } placeholder: {
+                                ZStack {
+                                    Rectangle()
+                                        .fill(Color.gray.opacity(0.3))
+                                        .frame(width: 75, height: 110)
+                                        .cornerRadius(10)
+                                    ProgressView("Loading image")
+                                        .font(.system(size: 10))
+                                }
+                            }
+                            Text(movie.title)
+                                .font(.caption)
+                                .multilineTextAlignment(.center)
+                                .lineLimit(1)
+                        }
+                    }
+                }
+                .padding(.horizontal)
+            }
+            .padding(.vertical)
+        }
+        .navigationTitle("Search")
+    }
+}
+
+#Preview {
+    SearchView()
+}
