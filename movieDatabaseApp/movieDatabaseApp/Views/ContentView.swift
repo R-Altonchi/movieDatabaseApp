@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    @StateObject var viewModel = MovieViewModel()
+    @State var viewModel = MovieViewModel()
     
     var body: some View {
         TabView {

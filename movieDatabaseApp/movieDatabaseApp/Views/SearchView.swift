@@ -7,7 +7,7 @@
 import SwiftUI
 
 struct SearchView: View {
-    @StateObject var viewModel = MovieViewModel()
+    @State var viewModel = MovieViewModel()
     @State private var searchText: String = ""
     
     // Define the layout of the grid Idk how many we should have I set it to 4 but this is changable
