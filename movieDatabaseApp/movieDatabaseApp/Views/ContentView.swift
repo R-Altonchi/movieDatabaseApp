@@ -17,7 +17,7 @@ struct ContentView: View {
                 HomeView(viewModel: viewModel)
             }
             .tabItem {
-                Label("", systemImage: "house.fill")
+                Label("Home", systemImage: "house.fill")
             }
             NavigationStack {
                 SearchView(viewModel: viewModel)
