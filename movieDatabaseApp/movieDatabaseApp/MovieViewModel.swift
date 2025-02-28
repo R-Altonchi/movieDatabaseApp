@@ -7,16 +7,17 @@
 //  API setup: www.youtube.com/watch?v=ERr0GXqILgc
 
 import Foundation
-
+import Observation
 
 // published is used to mark property as observable?
 
-class MovieViewModel: ObservableObject {
-    @Published var popularMovies: [Movie] = []
-    @Published var upcomingMovies: [Movie] = []
-    @Published var topRatedMovies: [Movie] = []
-    @Published var searchResults: [Movie] = []
-    @Published var searchQuery: String = ""
+@Observable
+class MovieViewModel {
+    var popularMovies: [Movie] = []
+    var upcomingMovies: [Movie] = []
+    var topRatedMovies: [Movie] = []
+    var searchResults: [Movie] = []
+    var searchQuery: String = ""
     static let shared = MovieViewModel()
     
     init(){

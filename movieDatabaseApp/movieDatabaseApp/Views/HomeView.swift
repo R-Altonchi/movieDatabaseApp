@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct HomeView: View{
-    @StateObject var viewModel = MovieViewModel()
+    @State var viewModel = MovieViewModel()
     
     var body: some View {
         ScrollView(.vertical){

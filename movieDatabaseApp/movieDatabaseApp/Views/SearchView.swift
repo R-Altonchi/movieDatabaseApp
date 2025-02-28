@@ -9,6 +9,7 @@ import SwiftUI
 struct SearchView: View {
     @State var viewModel = MovieViewModel()
     @State private var searchText: String = ""
+    @State private var debounceTimer: Timer? = nil
     
     // Define the layout of the grid Idk how many we should have I set it to 4 but this is changable
     let columns = [
@@ -21,13 +22,15 @@ struct SearchView: View {
     var body: some View {
         ScrollView(.vertical) {
             VStack {
-                TextField("Search", text: $viewModel.searchQuery)
+                TextField("Search", text: $searchText)
                     .padding()
                     .textFieldStyle(RoundedBorderTextFieldStyle())
-                //Couldn't find any more modern documentation on this i know it was deprecated, couldn't find anything new
-                    .onChange(of: viewModel.searchQuery) { newValue in
-                        viewModel.searchMovies(query: newValue)
-                    }
+                    .onChange(of: searchText, { oldValue, newValue in
+                        debounceTimer?.invalidate()
+                        debounceTimer = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: false) { _ in
+                            viewModel.searchMovies(query: newValue)
+                        }
+                    })
                 
                 // Use LazyVGrid to display movies in columns
                 LazyVGrid(columns: columns, spacing: 20) {
