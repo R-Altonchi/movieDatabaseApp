@@ -7,16 +7,18 @@
 //  API setup: www.youtube.com/watch?v=ERr0GXqILgc
 
 import Foundation
-
+import Observation
 
 // published is used to mark property as observable?
 
-class MovieViewModel: ObservableObject {
-    @Published var popularMovies: [Movie] = []
-    @Published var upcomingMovies: [Movie] = []
-    @Published var topRatedMovies: [Movie] = []
-    @Published var searchResults: [Movie] = []
-    @Published var searchQuery: String = ""
+@Observable
+class MovieViewModel {
+    var popularMovies: [Movie] = []
+    var upcomingMovies: [Movie] = []
+    var topRatedMovies: [Movie] = []
+    var searchResults: [Movie] = []
+    var searchQuery: String = ""
+    static let shared = MovieViewModel()
     
     init(){
         
@@ -91,6 +93,49 @@ class MovieViewModel: ObservableObject {
         
         //Debugging
         //print("search Completed")
+    }
+    func fetchMovieDetails(movieId: Int, completion: @escaping (Movie?) -> Void) {
+        // info.plist
+        let apiKey = getAPIKey()
+        
+        guard let url = URL(string: "https://api.themoviedb.org/3/movie/\(movieId)?api_key=\(apiKey)") else {
+            completion(nil)
+            return
+        }
+        
+        let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
+        
+        URLSession.shared.dataTask(with: url) { data, response, error in
+            guard let data = data, error == nil else {
+                completion(nil)
+                return
+            }
+            
+            do {
+                let movie = try decoder.decode(Movie.self, from: data)
+                DispatchQueue.main.async {
+                    completion(movie)
+                }
+            } catch {
+                print("Failed to fetch movie details: \(error)")
+                completion(nil)
+            }
+        }.resume()
+    }
+    func toggleWatchedStatus(for movie: Movie) {
+        var watchedMovies = getWatchedMovies()
+        if watchedMovies.contains(movie.id) {
+            watchedMovies.removeAll { $0 == movie.id }
+        } else {
+            watchedMovies.append(movie.id)
+        }
+        UserDefaults.standard.set(watchedMovies, forKey: "watchedMovies")
+    }
+    
+    // Retrieve list of watched movie IDs from UserDefaults
+    func getWatchedMovies() -> [Int] {
+        return UserDefaults.standard.array(forKey: "watchedMovies") as? [Int] ?? []
     }
 }
 

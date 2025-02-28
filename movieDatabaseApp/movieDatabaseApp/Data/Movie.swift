@@ -33,6 +33,9 @@ struct Movie: Decodable {
         self.releaseDate = releaseDate
     }
     
+    var isWatched: Bool {
+        return MovieViewModel.shared.getWatchedMovies().contains(self.id)
+    }
 }
 
 
