@@ -23,12 +23,15 @@ struct MovieCarousel: View {
             
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack {
-                    ForEach(movies, id: \.id) { movie in PosterCarouselImage(movie: movie)
+                    ForEach(movies, id: \.id) { movie in NavigationLink(value: movie) {
+                        PosterCarouselImage(movie: movie)
                             .shadow(radius:5, x: 5, y: 5)
                             .scrollTransition{ content, phase in content
                                     .opacity(phase.isIdentity ? 1 : 0.4)
                                     .scaleEffect(y: phase.isIdentity ? 1 : 0.7)
                             }
+                        
+                        }
                     }
                 }
             }
