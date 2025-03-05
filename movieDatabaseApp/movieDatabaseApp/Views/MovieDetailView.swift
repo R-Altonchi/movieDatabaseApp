@@ -17,11 +17,12 @@ import SwiftUI
 struct MovieDetailView: View {
     let movie: Movie
     @State private var addedToWatchList = false
+    @State private var addedToFavourite = false
     
     var body: some View {
         ScrollView {
             ZStack(alignment: .leading) {
-                VStack{
+                VStack(alignment: .leading){
                     AsyncImage(url: URL(string: "https://image.tmdb.org/t/p/w500\(movie.backdropPath ?? "")")) { image in
                         image
                             .resizable()
@@ -38,22 +39,48 @@ struct MovieDetailView: View {
                     HStack{
                         Text(movie.title)
                             .font(.title)
+                            .padding(.leading, 20)
+                        
+                        Spacer()
+                        Button{
+                            addedToWatchList.toggle()
+                        } label: {
+                            Label(addedToWatchList ? "" : "",
+                            systemImage: addedToWatchList ? "checkmark.circle.fill" : "plus.circle")
+                                .font(.system(size:25))
+                        }
+                        .buttonStyle(PlainButtonStyle())
+                        .foregroundColor(Color.gray)
                         
                         Button{
+                            addedToFavourite.toggle()
                         } label: {
-                            Label("My list", systemImage: "plus")
+                            Label(addedToFavourite ? "" : "",
+                            systemImage: addedToFavourite ? "star.fill" : "star")
+                            .font(.system(size:25))
+                            
                         }
                         
+                        .buttonStyle(PlainButtonStyle())
+                        .foregroundColor(Color.gray)
+                        
                     }
-                    HStack{
+
+
                         Text(movie.releaseDate.prefix(4))
                             .font(.subheadline)
+                            .padding(.leading, 20)
+                        Text(movie.overview ?? "No overview available.")
+                        .padding(20)
+                            
+                        
                     }
+                
                 }
             }
             .edgesIgnoringSafeArea(.top)
         }
-    }}
+    }
 
 #Preview {
     MovieDetailView(movie: Movie(

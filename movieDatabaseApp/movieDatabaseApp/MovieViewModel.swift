@@ -123,6 +123,7 @@ class MovieViewModel {
             }
         }.resume()
     }
+    
     func toggleWatchedStatus(for movie: Movie) {
         var watchedMovies = getWatchedMovies()
         if watchedMovies.contains(movie.id) {
