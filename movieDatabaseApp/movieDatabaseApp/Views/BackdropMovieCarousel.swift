@@ -17,16 +17,21 @@ struct BackdropMovieCarousel: View {
             Text(title)
                 .font(.title2)
                 .bold()
+                .foregroundColor(Color.gray)
             
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack {
-                    ForEach(movies, id: \.id){ movie in
-                        BackdropCarouselImage(movie: movie)
-                            .shadow(radius:5, x: 5, y: 5)
-                            .scrollTransition{ content, phase in content
-                                    .opacity(phase.isIdentity ? 1 : 0.4)
-                                    .scaleEffect(y: phase.isIdentity ? 1 : 0.7)
-                            }
+                    ForEach(movies, id: \.id) { movie in
+                        NavigationLink(value: movie){
+                            BackdropCarouselImage(movie: movie)
+                                .shadow(radius:5, x: 5, y: 5)
+                                .scrollTransition{ content, phase in content
+                                        .opacity(phase.isIdentity ? 1 : 0.4)
+                                        .scaleEffect(y: phase.isIdentity ? 1 : 0.7)
+                                }
+                        }
+                        .buttonStyle(PlainButtonStyle())
+                        .foregroundColor(Color.gray.opacity(0.7))
                     }
                 }
             }
