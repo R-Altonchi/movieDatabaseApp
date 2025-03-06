@@ -13,18 +13,16 @@ import Observation
 
 @Observable
 class MovieViewModel {
-    var popularMovies: [Movie] = []
-    var upcomingMovies: [Movie] = []
-    var topRatedMovies: [Movie] = []
+    private(set) var popularMovies: [Movie] = []
+    private(set) var upcomingMovies: [Movie] = []
+    private(set) var topRatedMovies: [Movie] = []
+    private(set) var movieDetail: Movie?
+
     var searchResults: [Movie] = []
     var searchQuery: String = ""
     static let shared = MovieViewModel()
     
     init(){
-        
-        fetchMovies(endpoint: "popular")
-        fetchMovies(endpoint: "upcoming")
-        fetchMovies(endpoint: "top_rated")
     }
     
     private func getAPIKey() -> String {
@@ -34,37 +32,108 @@ class MovieViewModel {
         return apiKey
     }
     
-    func fetchMovies(endpoint: String) {
-        // info.plist
+    func fetchMovies(endpoint: String) async {
         let apiKey = getAPIKey()
+        let urlString = "https://api.themoviedb.org/3/movie/\(endpoint)?api_key=\(apiKey)"
         
-        guard let url = URL(string: "https://api.themoviedb.org/3/movie/\(endpoint)?api_key=\(apiKey)") else { return }
+        guard let url = URL(string: urlString) else {
+            print("URL error for this endpoint: \(endpoint)")
+            return
+        }
         
-        let decoder = JSONDecoder()
-        decoder.keyDecodingStrategy = .convertFromSnakeCase
+        print("Fetching \(endpoint) movies")
         
-        // network requesting
-        URLSession.shared.dataTask(with: url) { data, response, error in
-            guard let data = data, error == nil else { return }
+        if let data = try? await URLSession.shared.data(from: url) {
+            let decoder = JSONDecoder()
+            decoder.keyDecodingStrategy = .convertFromSnakeCase
             
             do {
-                let movieResponse = try decoder.decode(MovieResponse.self, from: data)
-                DispatchQueue.main.async {
-                    // for ui updates
-                    if endpoint == "popular" {
-                        self.popularMovies = movieResponse.results
-                    } else if endpoint == "upcoming" {
-                        self.upcomingMovies = movieResponse.results
-                    }
-                    else if endpoint == "top_rated"{
-                        self.topRatedMovies = movieResponse.results
-                    }
+                let result = try decoder.decode(MovieResponse.self, from: data.0)
+                
+                switch endpoint {
+                case "popular":
+                    self.popularMovies = result.results
+                case "upcoming":
+                    self.upcomingMovies = result.results
+                case "top_rated":
+                    self.topRatedMovies = result.results
+                default:
+                    break
                 }
+                
+                print("Fetched \(endpoint) movies")
             } catch {
-                print("Decoding error: \(error)")
+                print("Decoder error at \(endpoint) movies: \(error)")
             }
-        }.resume()
+        } else {
+            print("Error fetching \(endpoint) movies")
+        }
     }
+    
+    
+    func fetchMovieDetails(movieId: Int) async {
+        let apiKey = getAPIKey()
+        let urlString = "https://api.themoviedb.org/3/movie/\(movieId)?api_key=\(apiKey)"
+        
+        guard let url = URL(string: urlString) else {
+            print("URL error for fetchMovieDetails")
+            return
+        }
+        
+        print("Fetching movie details for movie ID: \(movieId)")
+        
+        if let data = try? await URLSession.shared.data(from: url) {
+            let decoder = JSONDecoder()
+            decoder.keyDecodingStrategy = .convertFromSnakeCase
+            
+            do {
+                let result = try decoder.decode(Movie.self, from: data.0)
+                self.movieDetail = result // updating our property here
+                print("Fetched movie details: \(result)")
+            } catch {
+                print("Decoding error at movie details: \(error)")
+            }
+        } else {
+            print("Error fetching movie details")
+        }
+    }
+    
+    
+    func fetchMovieCredits(movieId: Int) async {
+        let apiKey = getAPIKey()
+        let urlString = "https://api.themoviedb.org/3/movie/\(movieId)/credits?api_key=\(apiKey)"
+        
+        guard let url = URL(string: urlString) else {
+            print("URL error for movie credits")
+            return
+        }
+        
+        print("Fetching movie credits for movie ID: \(movieId)")
+        
+        if let data = try? await URLSession.shared.data(from: url) {
+            let decoder = JSONDecoder()
+            decoder.keyDecodingStrategy = .convertFromSnakeCase
+            
+            do {
+                let result = try decoder.decode(Credits.self, from: data.0)
+                self.movieDetail?.cast = result.cast
+                self.movieDetail?.crew = result.crew
+                print("Fetched movie credits: \(result)")
+            } catch {
+                print("Decoding error for movie credits: \(error)")
+            }
+        } else {
+            print("Error fetching movie credits")
+        }
+    }
+    
+
+    func fetchFullMovieDetails(movieId: Int) async {
+        await fetchMovieDetails(movieId: movieId)
+        await fetchMovieCredits(movieId: movieId)
+    }
+
+    
     func searchMovies(query: String) {
         // info.plist
         let apiKey = getAPIKey()
@@ -94,35 +163,6 @@ class MovieViewModel {
         //Debugging
         //print("search Completed")
     }
-    func fetchMovieDetails(movieId: Int, completion: @escaping (Movie?) -> Void) {
-        // info.plist
-        let apiKey = getAPIKey()
-        
-        guard let url = URL(string: "https://api.themoviedb.org/3/movie/\(movieId)?api_key=\(apiKey)") else {
-            completion(nil)
-            return
-        }
-        
-        let decoder = JSONDecoder()
-        decoder.keyDecodingStrategy = .convertFromSnakeCase
-        
-        URLSession.shared.dataTask(with: url) { data, response, error in
-            guard let data = data, error == nil else {
-                completion(nil)
-                return
-            }
-            
-            do {
-                let movie = try decoder.decode(Movie.self, from: data)
-                DispatchQueue.main.async {
-                    completion(movie)
-                }
-            } catch {
-                print("Failed to fetch movie details: \(error)")
-                completion(nil)
-            }
-        }.resume()
-    }
     
     func toggleWatchedStatus(for movie: Movie) {
         var watchedMovies = getWatchedMovies()
@@ -143,3 +183,4 @@ class MovieViewModel {
 struct MovieResponse: Decodable {
     let results: [Movie]
 }
+
