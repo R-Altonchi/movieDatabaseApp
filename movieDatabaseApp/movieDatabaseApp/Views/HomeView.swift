@@ -9,7 +9,8 @@ import SwiftUI
 
 struct HomeView: View{
     @State var viewModel = MovieViewModel()
-    //@State private var path = NavigationPath() only if u wna randomise/programmatically control paths 
+    private(set) var isFetched = false // dont want fetch multiple times
+    //@State private var path = NavigationPath() only if u wna randomise/programmatically control paths
     
     var body: some View {
         NavigationStack{
@@ -25,12 +26,20 @@ struct HomeView: View{
             .padding(.vertical)
             .navigationTitle("Home")
             .navigationDestination(for:Movie.self) {movie in
-            MovieDetailView(movie: movie)
+                MovieDetailView(movieId: movie.id)
+            }
+            .task {
+                
+                if !isFetched {
+                    await viewModel.fetchMovies(endpoint: "popular")
+                    await viewModel.fetchMovies(endpoint: "upcoming")
+                    await viewModel.fetchMovies(endpoint: "top_rated")
+                }
+            }
         }
     }
 }
 
-}
 #Preview {
     HomeView()
 }
