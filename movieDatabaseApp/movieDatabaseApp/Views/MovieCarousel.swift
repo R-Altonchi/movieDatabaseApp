@@ -77,21 +77,4 @@ struct PosterCarouselImage: View {
 }
 
 #Preview {
-    MovieCarousel(
-        title: "Top Rated Movies",
-        movies: [
-            Movie(id: 1,
-                  title: "Inception",
-                  posterPath: "/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
-                  backdropPath: "/s3TBrRGB1iav7gFOCNx3H31MoES.jpg"),
-            Movie(id: 2,
-                  title: "The Dark Knight",
-                  posterPath: "/rCzpDGLbL4U2X1M4hU9f1t4I7T7a.jpg",
-                  backdropPath: "/kxq0V3wYhNOlA8VqgZO2QXKkCyy.jpg"),
-            Movie(id: 3,
-                  title: "Interstellar",
-                  posterPath: "/gEU2QniE6E77NI6l2pNXjK3kS5C.jpg",
-                  backdropPath: "/3U8k6kV4ldYyVjeD6gqgD6lMEwo.jpg")
-        ]
-    )
 }

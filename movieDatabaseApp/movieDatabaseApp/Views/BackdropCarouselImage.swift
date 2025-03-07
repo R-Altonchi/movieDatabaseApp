@@ -45,8 +45,4 @@ struct BackdropCarouselImage: View {
 }
 
 #Preview {
-    BackdropCarouselImage(movie: Movie(id: 1,
-                                  title: "Inception",
-                                  posterPath: "/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
-                                  backdropPath: "/s3TBrRGB1iav7gFOCNx3H31MoES.jpg"))
 }

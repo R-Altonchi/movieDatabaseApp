@@ -40,17 +40,4 @@ struct BackdropMovieCarousel: View {
 }
 
 #Preview {
-    BackdropMovieCarousel(
-        title: "Top Rated Movies",
-        movies: [
-            Movie(id: 1,
-                  title: "Inception",
-                  posterPath: "/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
-                  backdropPath: "/s3TBrRGB1iav7gFOCNx3H31MoES.jpg"),
-            Movie(id: 2,
-                  title: "The Dark Knight",
-                  posterPath: "/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
-                  backdropPath: "/s3TBrRGB1iav7gFOCNx3H31MoES.jpg")
-        ]
-    )
 }
