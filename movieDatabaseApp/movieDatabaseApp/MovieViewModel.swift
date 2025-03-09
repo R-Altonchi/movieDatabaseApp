@@ -8,6 +8,7 @@
 
 import Foundation
 import Observation
+import SwiftData
 
 // published is used to mark property as observable?
 
