@@ -18,7 +18,7 @@ struct Movie: Decodable, Hashable {
     let posterPath: String? // portrait, use this in detail and carousel later probably
     let backdropPath: String? // wide screen use for header?
     let releaseDate: String
-    let genres: [Genre]? // immutable
+    let genres: [Genre]? // immutable -> should actaully be a string array because we are using moviedetails endpoint now, not fetchcmovies
     var cast: [Cast]?
     var crew: [Crew]?
     
