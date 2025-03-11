@@ -11,18 +11,18 @@ import SwiftData
 @Model
 final class MovieEntity {
     var id : Int
-    var title: String
-    var overview: String
-    var releaseDate: String
-    var posterPath: String?
     var backdropPath: String?
-    var genres: [String]
-    var cast: [Cast]
-    var crew: [Crew]
+    var title: String
     var isInWatchlist: Bool
+    
+    init(id: Int, backdropPath: String? = nil, title: String = "", isInWatchlist: Bool = false) {
+        self.id = id
+        self.isInWatchlist = isInWatchlist
+        self.backdropPath = backdropPath
+        self.title = title
+    }
 }
 
 // ADD relationship deletion rules @Relationship
-
 
 
