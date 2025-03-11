@@ -15,100 +15,117 @@
 // 
 // implementing show more/show less chatgpt.com/share/67c97f01-3d00-8010-92bb-1402abb82bb0
 
-import SwiftUI
+    import SwiftUI
+    import SwiftData
 
-struct MovieDetailView: View {
-    let movieId: Int
-    @State private var viewModel = MovieViewModel() // private(set) not rendering directors for backdropcarousel
-    @State private var addedToWatchList = false
-    @State private var addedToFavourite = false
-    
-    var body: some View {
-        ScrollView {
-            
-            if let movie = viewModel.movieDetail {
-                ZStack(alignment: .leading) {
-                    VStack(alignment: .leading){
-                        AsyncImage(url: URL(string: "https://image.tmdb.org/t/p/w500\(movie.backdropPath ?? "")")) { image in
-                            image
-                                .resizable()
-                                .frame(height: 250)
-                                .overlay(
-                                    LinearGradient(gradient: Gradient(colors: [.clear,.black]), startPoint: .top, endPoint: .bottom)
-                                )
-                        } placeholder: {
-                            Rectangle()
-                                .fill(Color.gray.opacity(0.3))
-                                .frame(height: 250)
-                        }
-                        
-                        HStack{
-                            Text(movie.title)
-                                .font(.title)
-                                .padding(.leading, 20)
-                            
-                            Spacer()
-                            Button{
-                                addedToWatchList.toggle()
-                            } label: {
-                                Label(addedToWatchList ? "" : "",
-                                      systemImage: addedToWatchList ? "checkmark.circle.fill" : "plus.circle")
-                                .font(.system(size:25))
+    struct MovieDetailView: View {
+        let movieId: Int
+        @State private var viewModel = MovieViewModel() // private(set) not rendering directors for backdropcarousel
+        @Environment(\.modelContext) private var modelContext
+        @Query private var watchlistMovies: [MovieEntity]
+        @Query private var users: [User]
+        
+        
+        // to toggle between addToWatchlist buttons
+        private var isInWatchlist: Bool {
+            watchlistMovies.contains { $0.id == movieId }
+        }
+        
+        
+        var body: some View {
+            ScrollView {
+                
+                if let movie = viewModel.movieDetail {
+                    ZStack(alignment: .leading) {
+                        VStack(alignment: .leading){
+                            AsyncImage(url: URL(string: "https://image.tmdb.org/t/p/w500\(movie.backdropPath ?? "")")) { image in
+                                image
+                                    .resizable()
+                                    .frame(height: 250)
+                                    .overlay(
+                                        LinearGradient(gradient: Gradient(colors: [.clear,.black]), startPoint: .top, endPoint: .bottom)
+                                    )
+                            } placeholder: {
+                                Rectangle()
+                                    .fill(Color.gray.opacity(0.3))
+                                    .frame(height: 250)
                             }
-                            .buttonStyle(PlainButtonStyle())
-                            .foregroundColor(Color.gray)
                             
-                            Button{
-                                addedToFavourite.toggle()
-                            } label: {
-                                Label(addedToFavourite ? "" : "",
-                                      systemImage: addedToFavourite ? "star.fill" : "star")
-                                .font(.system(size:25))
+                            HStack{
+                                Text(movie.title)
+                                    .font(.title)
+                                    .padding(.leading, 20)
                                 
+                                Spacer()
+                                Button {
+                                    toggleWatchlist(movie: movie)
+                                } label: {
+                                    Image(systemName: isInWatchlist ? "checkmark.circle.fill" : "plus.circle")
+                                        .font(.system(size: 25))
+                                }
+                                .buttonStyle(PlainButtonStyle())
+                                .foregroundColor(.gray)
                             }
                             
-                            .buttonStyle(PlainButtonStyle())
-                            .foregroundColor(Color.gray)
+                            let directors = movie.crew?.filter { $0.job == "Director" } ?? []
+                            
+                            Text(movie.releaseDate.prefix(4))
+                                .font(.subheadline)
+                                .padding(.leading, 20)
+                            Text("Genres: \(movie.genres?.map { $0.name }.joined(separator: ", ") ?? "N/A")")
+                                .font(.subheadline)
+                                .padding(.leading, 20)
+                            Text(movie.overview ?? "No overview available.")
+                                .padding(20)
+                            Spacer()
+                            
+                            Text("Starring: ")
+                                .padding(.leading, 20)
+                            Text("\(movie.cast?.map { $0.name }.joined(separator: ", ") ?? "N/A")")
+                                .padding(.leading, 20)
+                            
+                            if !directors.isEmpty {
+                                Text("Director: ")
+                                    .padding(.leading, 20)
+                                Text("\(directors.map { $0.name }.joined(separator: ", "))")
+                                    .padding(.leading, 20)
+                            } else {
+                                Text("Director: ")
+                            }
                             
                         }
-                        
-                        
-                        let directors = movie.crew?.filter { $0.job == "Director" } ?? []
-                        
-                        Text(movie.releaseDate.prefix(4))
-                            .font(.subheadline)
-                            .padding(.leading, 20)
-                        Text("Genres: \(movie.genres?.map { $0.name }.joined(separator: ", ") ?? "N/A")")
-                            .font(.subheadline)
-                            .padding(.leading, 20)
-                        Text(movie.overview ?? "No overview available.")
-                            .padding(20)
-                        Spacer()
-                        
-                        Text("Starring: ")
-                            .padding(.leading, 20)
-                        Text("\(movie.cast?.map { $0.name }.joined(separator: ", ") ?? "N/A")")
-                            .padding(.leading, 20)
-                        
-                        if !directors.isEmpty {
-                            Text("Director: ")
-                                .padding(.leading, 20)
-                            Text("\(directors.map { $0.name }.joined(separator: ", "))")
-                                .padding(.leading, 20)
-                        } else {
-                            Text("Director: ")
-                        }
-                        
                     }
                 }
             }
+            .edgesIgnoringSafeArea(.top)
+            .task {
+                await viewModel.fetchFullMovieDetails(movieId: movieId)
+            }
+            
         }
-        .edgesIgnoringSafeArea(.top)
-        .task {
-            await viewModel.fetchFullMovieDetails(movieId: movieId)
+        
+        private func toggleWatchlist(movie: Movie) {
+            if isInWatchlist {
+                if let movieEntity = watchlistMovies.first(where: { $0.id == movieId }) {
+                    if let user = users.first, let watchlist = user.watchlist {
+                        watchlist.movies.removeAll { $0.id == movieId }
+                        modelContext.delete(movieEntity)
+                    }
+                }
+            } else {
+                let movieEntity = MovieEntity(
+                    id: movie.id,
+                    backdropPath: movie.backdropPath,
+                    title: movie.title,
+                    isInWatchlist: true
+                )
+                if let user = users.first, let watchlist = user.watchlist {
+                    watchlist.movies.append(movieEntity)
+                }
+                modelContext.insert(movieEntity)
+            }
         }
     }
-}
 
 
 #Preview {
