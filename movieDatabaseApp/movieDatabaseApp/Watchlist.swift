@@ -10,13 +10,13 @@ import SwiftData
 
 @Model
 final class Watchlist {
-    var id: UUID
-    var name: String
-    var movies: [MovieEntity] 
+    @Attribute(.unique) private(set) var id = UUID()
+    var movies: [MovieEntity]
+    @Relationship(deleteRule: .nullify) var user: User?
 
-    init(id: UUID = UUID(), name: String, movies: [MovieEntity] = []) {
+    init(id: UUID = UUID(), movies: [MovieEntity] = [], user: User? = nil) {
         self.id = id
-        self.name = name
         self.movies = movies
+        self.user = user
     }
 }
