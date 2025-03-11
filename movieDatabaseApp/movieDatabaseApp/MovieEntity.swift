@@ -11,15 +11,11 @@ import SwiftData
 @Model
 final class MovieEntity {
     var id : Int
-    var backdropPath: String?
-    var title: String
     var isInWatchlist: Bool
     
-    init(id: Int, backdropPath: String? = nil, title: String = "", isInWatchlist: Bool = false) {
+    init(id: Int, isInWatchlist: Bool = false) {
         self.id = id
         self.isInWatchlist = isInWatchlist
-        self.backdropPath = backdropPath
-        self.title = title
     }
 }
 

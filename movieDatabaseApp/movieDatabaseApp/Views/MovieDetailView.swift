@@ -115,8 +115,6 @@
             } else {
                 let movieEntity = MovieEntity(
                     id: movie.id,
-                    backdropPath: movie.backdropPath,
-                    title: movie.title,
                     isInWatchlist: true
                 )
                 if let user = users.first, let watchlist = user.watchlist {

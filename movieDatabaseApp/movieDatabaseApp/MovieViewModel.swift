@@ -21,7 +21,6 @@ class MovieViewModel {
 
     var searchResults: [Movie] = []
     var searchQuery: String = ""
-    static let shared = MovieViewModel()
     
     init(){
     }
@@ -163,21 +162,6 @@ class MovieViewModel {
         
         //Debugging
         //print("search Completed")
-    }
-    
-    func toggleWatchedStatus(for movie: Movie) {
-        var watchedMovies = getWatchedMovies()
-        if watchedMovies.contains(movie.id) {
-            watchedMovies.removeAll { $0 == movie.id }
-        } else {
-            watchedMovies.append(movie.id)
-        }
-        UserDefaults.standard.set(watchedMovies, forKey: "watchedMovies")
-    }
-    
-    // Retrieve list of watched movie IDs from UserDefaults
-    func getWatchedMovies() -> [Int] {
-        return UserDefaults.standard.array(forKey: "watchedMovies") as? [Int] ?? []
     }
 }
 
