@@ -7,14 +7,6 @@
 
 import Foundation
 
-// Watchlist.movie.saved.genre
-// For each movie is saved
-// WatchedGenre[insert genres]
-//
-// Watchlist.movie.liked.genre
-// For each movie is liked
-// LikedGenre[insert genres]
-//
 func divideArrays(firstArray: [Int], secondArray: [Int]) -> [Int: Double]? {
     let firstArrayCount = countElements(arr: firstArray)
     let secondArrayCount = countElements(arr: secondArray)

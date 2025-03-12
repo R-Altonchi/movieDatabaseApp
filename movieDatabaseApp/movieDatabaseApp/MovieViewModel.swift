@@ -18,6 +18,7 @@ class MovieViewModel {
     private(set) var upcomingMovies: [Movie] = []
     private(set) var topRatedMovies: [Movie] = []
     private(set) var movieDetail: Movie?
+    private(set) var movieRecList: [Movie] = []
 
     var searchResults: [Movie] = []
     var searchQuery: String = ""
@@ -95,6 +96,36 @@ class MovieViewModel {
             }
         } else {
             print("Error fetching movie details")
+        }
+    }
+
+    func fetchMoviesByGenres(genreIds: [Int]) async {
+        let apiKey = getAPIKey()
+        // Join genre IDs with commas to pass to the API
+        let genreQuery = genreIds.map { String($0) }.joined(separator: ",")
+        let urlString = "https://api.themoviedb.org/3/discover/movie?api_key=\(apiKey)&with_genres=\(genreQuery)"
+        
+        guard let url = URL(string: urlString) else {
+            print("URL error for fetchMoviesByGenres")
+            return
+        }
+        
+        print("Fetching movies for genres: \(genreQuery)")
+        
+        if let data = try? await URLSession.shared.data(from: url) {
+            let decoder = JSONDecoder()
+            decoder.keyDecodingStrategy = .convertFromSnakeCase
+            
+            do {
+                let result = try decoder.decode(MovieResponse.self, from: data.0)
+                // Once movies are fetched, update the movie list
+                self.movieRecList = result.results
+                //print("Fetched movies: \(result.results.map { $0.title })")
+            } catch {
+                print("Decoding error at fetchMoviesByGenres: \(error)")
+            }
+        } else {
+            print("Error fetching movies")
         }
     }
     

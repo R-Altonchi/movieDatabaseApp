@@ -39,6 +39,13 @@ struct ContentView: View {
                 .tabItem {
                     Label("Watch List", systemImage: "list.bullet")
                 }
+                NavigationStack {
+                    RecommendationView()
+                }
+                .tabItem {
+                    Label("Watch List", systemImage: "list.bullet")
+                }
+
             }
         } else {
             VStack {
