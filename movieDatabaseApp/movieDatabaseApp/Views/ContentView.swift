@@ -19,7 +19,7 @@ struct ContentView: View {
     var body: some View {
         if usernameExist{
             TabView {
-                // home
+                
                 NavigationStack {
                     HomeView(viewModel: viewModel)
                 }
@@ -32,7 +32,7 @@ struct ContentView: View {
                 .tabItem {
                     Label("Search", systemImage: "magnifyingglass")
                 }
-                // watch list
+
                 NavigationStack {
                     WatchlistView()
                 }
@@ -48,6 +48,7 @@ struct ContentView: View {
                         modelContext.insert(newUser)
                         textInput = ""
                         usernameExist = true
+                        print("New user created: \(newUser.name), Watchlist ID: \(newUser.watchlist?.id ?? UUID())")
                 }
             }
             
