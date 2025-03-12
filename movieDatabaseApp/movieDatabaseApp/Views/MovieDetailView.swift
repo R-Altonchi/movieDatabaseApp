@@ -27,7 +27,7 @@ struct MovieDetailView: View {
     @Query private var movieEntities: [MovieEntity]
     
     
-    @State private var isLiked: Bool = false
+   @State private var isLiked: Bool = false
     // to toggle between addToWatchlist buttons
         private var isInWatchlist: Bool {
         watchlistMovies.contains { $0.id == movieId }
@@ -74,9 +74,13 @@ struct MovieDetailView: View {
                             }
                             .buttonStyle(PlainButtonStyle())
                             
-                            Button{
-                                toggleLike(movie: movie)
+                            Button {
+                                toggleLike(movie: movie) // Call toggleLike with the movie to update the like status
                             } label: {
+                                // Fetch the isLiked status from the watchlistMovies or other source by movie.id
+                                let movieEntity = watchlistMovies.first(where: { $0.id == movie.id })
+                                let isLiked = movieEntity?.isLiked ?? false // Use the isLiked status from the MovieEntity or false if not found
+                                
                                 Image(systemName: isLiked ? "star.fill" : "star")
                                     .font(.system(size: 25))
                                     .foregroundColor(isLiked ? .yellow : .gray)
