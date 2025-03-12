@@ -75,7 +75,7 @@ struct MovieDetailView: View {
                             .buttonStyle(PlainButtonStyle())
                             
                             Button{
-                                toggleLike()
+                                toggleLike(movie: movie)
                             } label: {
                                 Image(systemName: isLiked ? "star.fill" : "star")
                                     .font(.system(size: 25))
@@ -144,12 +144,25 @@ struct MovieDetailView: View {
         }
     }
     
-    private func toggleLike() {
-        
+    private func toggleLike(movie: Movie) {
         isLiked.toggle()
         print("Movie is \(isLiked ? "liked" : "unliked")")
-    
+        
+        if let movieEntity = watchlistMovies.first(where: { $0.id == movie.id }) {
+            if let user = users.first, let watchlist = user.watchlist {
+                watchlist.movies.removeAll { $0.id == movie.id }
+                modelContext.delete(movieEntity)
+                print("Removed movie \(movie.title) from watchlist")
+            }
+            let updatedMovieEntity = MovieEntity(id: movie.id, isLiked: isLiked)
+            
+            if let user = users.first, let watchlist = user.watchlist {
+                watchlist.movies.append(updatedMovieEntity)
+                modelContext.insert(updatedMovieEntity)
+                print("Added movie \(movie.title) to watchlist with liked status: \(isLiked)")
+            }
         }
+    }
 }
 
 
