@@ -46,9 +46,12 @@
                                         LinearGradient(gradient: Gradient(colors: [.clear,.black]), startPoint: .top, endPoint: .bottom)
                                     )
                             } placeholder: {
-                                Rectangle()
-                                    .fill(Color.gray.opacity(0.3))
-                                    .frame(height: 250)
+                                ZStack{
+                                    Rectangle()
+                                        .fill(Color.gray.opacity(0.3))
+                                        .frame(height: 250)
+                                    Text("No connection")
+                                }
                             }
                             
                             HStack{
@@ -110,6 +113,7 @@
                     if let user = users.first, let watchlist = user.watchlist {
                         watchlist.movies.removeAll { $0.id == movieId }
                         modelContext.delete(movieEntity)
+                        print("Deleted movie \(movie.title) from watchlist")
                     }
                 }
             } else {
@@ -119,6 +123,7 @@
                 )
                 if let user = users.first, let watchlist = user.watchlist {
                     watchlist.movies.append(movieEntity)
+                    print("Added movie \(movie.title) to watchlist")
                 }
                 modelContext.insert(movieEntity)
             }
