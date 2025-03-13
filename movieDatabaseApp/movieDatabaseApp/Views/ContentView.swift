@@ -11,9 +11,9 @@ import SwiftData
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var users: [User]
-    @State var viewModel = MovieViewModel()
     @State private var textInput = ""
-    @State private var usernameExist: Bool = false
+    @State private var usernameExist = false
+    @State var viewModel = MovieViewModel()
     
     
     var body: some View {
@@ -32,7 +32,7 @@ struct ContentView: View {
                 .tabItem {
                     Label("Search", systemImage: "magnifyingglass")
                 }
-
+                
                 NavigationStack {
                     WatchlistView()
                 }
@@ -45,31 +45,19 @@ struct ContentView: View {
                 .tabItem {
                     Label("Watch List", systemImage: "list.bullet")
                 }
-
+                
             }
         } else {
-            VStack {
-                TextField("Enter your username", text: $textInput)
-                    .onSubmit{
-                        let newUser = User(name: textInput)
-                        modelContext.insert(newUser)
-                        textInput = ""
+            EnterUserView(textInput: $textInput, usernameExist: $usernameExist)
+                .onAppear {
+                    if !users.isEmpty {
                         usernameExist = true
-                        print("New user created: \(newUser.name), Watchlist ID: \(newUser.watchlist?.id ?? UUID())")
+                    }
                 }
-            }
-            
-            .onAppear {
-                if !users.isEmpty {
-                    usernameExist = true
-                }
-            }
-            .navigationTitle("Enter Username")
         }
         
     }
 }
-
 
 #Preview {
     ContentView()
