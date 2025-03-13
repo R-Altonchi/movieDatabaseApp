@@ -12,8 +12,8 @@ import SwiftUI
 
 struct EnterUserView: View {
     
-    @State private var textInput = ""
-    @State private var usernameExist = false
+    @Binding var textInput: String
+    @Binding var usernameExist: Bool
     @State private var showingTermsAndConditions = false
     @Environment(\.modelContext) private var modelContext
     
@@ -65,5 +65,4 @@ struct EnterUserView: View {
 }
 
 #Preview {
-    EnterUserView()
 }
