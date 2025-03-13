@@ -11,7 +11,7 @@ struct SearchView: View {
     @State private var searchText: String = ""
     @State private var debounceTimer: Timer? = nil
     
-    // Define the layout of the grid Idk how many we should have I set it to 4 but this is changable
+    // Define the layout of the grid
     let columns = [
         GridItem(.flexible()),
         GridItem(.flexible()),
@@ -20,50 +20,58 @@ struct SearchView: View {
     ]
     
     var body: some View {
-        ScrollView(.vertical) {
-            VStack {
-                TextField("Search", text: $searchText)
-                    .padding()
-                    .textFieldStyle(RoundedBorderTextFieldStyle())
-                    .onChange(of: searchText, { oldValue, newValue in
-                        debounceTimer?.invalidate()
-                        debounceTimer = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: false) { _ in
-                            viewModel.searchMovies(query: newValue)
-                        }
-                    })
-                
-                // Use LazyVGrid to display movies in columns
-                LazyVGrid(columns: columns, spacing: 20) {
-                    ForEach(viewModel.searchResults, id: \.id) { movie in
-                        VStack {
-                            AsyncImage(url: URL(string: "https://image.tmdb.org/t/p/w500\(movie.posterPath ?? "")")) { image in
-                                image
-                                    .resizable()
-                                    .scaledToFill()
-                                    .frame(width: 75, height: 110)
-                                    .cornerRadius(10)
-                            } placeholder: {
-                                ZStack {
-                                    Rectangle()
-                                        .fill(Color.gray.opacity(0.3))
-                                        .frame(width: 75, height: 110)
-                                        .cornerRadius(10)
-                                    ProgressView("Loading image")
-                                        .font(.system(size: 10))
+        NavigationView {
+            ScrollView(.vertical) {
+                VStack {
+                    TextField("Search", text: $searchText)
+                        .padding()
+                        .textFieldStyle(RoundedBorderTextFieldStyle())
+                        .onChange(of: searchText, { oldValue, newValue in
+                            debounceTimer?.invalidate()
+                            debounceTimer = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: false) { _ in
+                                viewModel.searchMovies(query: newValue)
+                            }
+                        })
+                    
+                    // Use LazyVGrid to display movies in columns
+                    LazyVGrid(columns: columns, spacing: 20) {
+                        ForEach(viewModel.searchResults, id: \.id) { movie in
+                            NavigationLink(value: movie.id) { // Pass movie.id instead of movie
+                                VStack {
+                                    AsyncImage(url: URL(string: "https://image.tmdb.org/t/p/w500\(movie.posterPath ?? "")")) { image in
+                                        image
+                                            .resizable()
+                                            .scaledToFill()
+                                            .frame(width: 75, height: 110)
+                                            .cornerRadius(10)
+                                    } placeholder: {
+                                        ZStack {
+                                            Rectangle()
+                                                .fill(Color.gray.opacity(0.3))
+                                                .frame(width: 75, height: 110)
+                                                .cornerRadius(10)
+                                            ProgressView("Loading image")
+                                                .font(.system(size: 10))
+                                        }
+                                    }
+                                    Text(movie.title)
+                                        .font(.caption)
+                                        .multilineTextAlignment(.center)
+                                        .lineLimit(1)
                                 }
                             }
-                            Text(movie.title)
-                                .font(.caption)
-                                .multilineTextAlignment(.center)
-                                .lineLimit(1)
+                            .buttonStyle(PlainButtonStyle())
                         }
                     }
+                    .padding(.horizontal)
                 }
-                .padding(.horizontal)
+                .padding(.vertical)
             }
-            .padding(.vertical)
+            .navigationTitle("Search")
+            .navigationDestination(for: Int.self) { movieId in // Use Int.self for movieId
+                MovieDetailView(movieId: movieId) // Pass movieId to MovieDetailView
+            }
         }
-        .navigationTitle("Search")
     }
 }
 

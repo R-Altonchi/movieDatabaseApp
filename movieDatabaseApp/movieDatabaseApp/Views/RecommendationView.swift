@@ -42,7 +42,6 @@ struct RecommendationView: View {
                 }
     }
 
-    // Function to get all genres from liked movies (filtered from watchlist)
     private func getAllGenresFromLikedMovies() async {
         var genreIds: [Int] = []
         
@@ -67,7 +66,6 @@ struct RecommendationView: View {
         likedGenres = genreIds
     }
 
-    // Function to get all genres from the entire watchlist (including all movies, not just liked)
     private func getAllGenresFromWatchlist() async {
         var genreIds: [Int] = []
         
@@ -86,7 +84,7 @@ struct RecommendationView: View {
                 }
             }
         }
-        
+
         allGenres = genreIds
     }
 
