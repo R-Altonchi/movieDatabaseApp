@@ -53,7 +53,7 @@ struct RecommendationView: View {
                     group.addTask {
                         await viewModel.fetchMovieDetails(movieId: movie.id)
                         
-                        if let movieDetail = viewModel.movieDetail {
+                        if let movieDetail = await viewModel.movieDetail {
                             if let genres = movieDetail.genres {
                                 genreIds.append(contentsOf: genres.map { $0.id })
                             }
@@ -75,7 +75,7 @@ struct RecommendationView: View {
                     group.addTask {
                         await viewModel.fetchMovieDetails(movieId: movie.id)
                         
-                        if let movieDetail = viewModel.movieDetail {
+                        if let movieDetail = await viewModel.movieDetail {
                             if let genres = movieDetail.genres {
                                 genreIds.append(contentsOf: genres.map { $0.id })
                             }
@@ -84,64 +84,16 @@ struct RecommendationView: View {
                 }
             }
         }
-
         allGenres = genreIds
     }
 
-    // Function to process the genres (count, divide, and filter based on threshold)
-    private func processGenres() {
-        // Step 1: Count occurrences of genres in both arrays
-        let likedGenresCount = countElements(arr: likedGenres)
-        let allGenresCount = countElements(arr: allGenres)
-        
-        // Step 2: Divide the arrays (likedGenresCount / allGenresCount)
+private func processGenres() {
+        // Step 1: Divide the arrays (likedGenresCount / allGenresCount)
         if let genreRatio = divideArrays(firstArray: allGenres, secondArray: likedGenres) {
-            // Step 3: Filter genres above the threshold
+            // Step 2: Filter genres above the threshold
             genresAboveThreshold = filterAboveThreshold(result: genreRatio, threshold: threshold)
         }
-        
-        // For debugging: print the genres above threshold
+        // For debugging
         print("Genres Above Threshold: \(genresAboveThreshold)")
-    }
-
-    // Count the occurrences of each genre in an array
-    private func countElements(arr: [Int]) -> [Int: Int] {
-        var count = [Int: Int]()
-        for num in arr {
-            count[num, default: 0] += 1
-        }
-        return count
-    }
-
-    // Divide the two arrays and return the ratio (liked vs all genres)
-    private func divideArrays(firstArray: [Int], secondArray: [Int]) -> [Int: Double]? {
-        let firstArrayCount = countElements(arr: firstArray)
-        let secondArrayCount = countElements(arr: secondArray)
-        
-        var result = [Int: Double]()
-        
-        for num in secondArray {
-            if let secondArrayValue = secondArrayCount[num],
-               let firstArrayValue = firstArrayCount[num] {
-                result[num] = Double(secondArrayValue) / Double(firstArrayValue)
-            } else {
-                result[num] = 0.0
-            }
-        }
-        
-        return result
-    }
-
-    // Filter out genres that are below the threshold
-    private func filterAboveThreshold(result: [Int: Double], threshold: Double) -> [Int] {
-        var numbersAboveThreshold = [Int]()
-        
-        for (num, value) in result {
-            if value > threshold {
-                numbersAboveThreshold.append(num)
-            }
-        }
-        
-        return numbersAboveThreshold
     }
 }
