@@ -18,19 +18,39 @@ struct RecommendationView: View {
     @State private var allGenres: [Int] = []
     @State private var genresAboveThreshold: [Int] = []
     
+    @State var recMovieAmount = 5
+    
     let threshold: Double = 0.5 // You can set the threshold here (change it to whatever value you prefer)
 
     var body: some View {
         VStack {
             if !viewModel.movieRecList.isEmpty {
-                            List(viewModel.movieRecList, id: \.id) { movie in
-                                Text(movie.title)
+                TabView{
+                    ForEach(viewModel.movieRecList.prefix(recMovieAmount), id: \.id) { movie in
+                        AsyncImage(url: URL(string: "https://image.tmdb.org/t/p/w500\(movie.backdropPath ?? "")")) { image in
+                            image
+                                .resizable()
+                                            .scaledToFill()
+                                            .aspectRatio(3/2, contentMode: .fit)
+                                            .frame(width: 500, height: 500)
+                                            .cornerRadius(10)
+                        } placeholder: {
+                            ZStack {
+                                Rectangle()
+                                    .fill(Color.gray.opacity(0.3))
+                                    .frame(width: 500, height: 500)
+                                    .cornerRadius(10)
+                                ProgressView("Loading image")
+                                    .font(.system(size: 10))
                             }
-                        } else {
-                            Text("No recommendations available.")
                         }
-
+                        
+                    }
                 }
+                .tabViewStyle(PageTabViewStyle(indexDisplayMode: .never)) // Left-right sliding effect
+                .frame(height: 400)
+            }
+        }
                 .onAppear {
                     // Automatically call the functions when the view appears
                     Task {
@@ -39,6 +59,9 @@ struct RecommendationView: View {
                         processGenres() // Process genres after both lists are populated
                         await viewModel.fetchMoviesByGenres(genreIds: genresAboveThreshold) // Fetch movies based on the genres above the threshold
                     }
+                }
+                .navigationDestination(for: Int.self) { movieId in // Use Int.self for movieId
+                    MovieDetailView(movieId: movieId) // Pass movieId to MovieDetailView
                 }
     }
 
@@ -96,4 +119,8 @@ private func processGenres() {
         // For debugging
         print("Genres Above Threshold: \(genresAboveThreshold)")
     }
+}
+
+#Preview {
+    RecommendationView()
 }
