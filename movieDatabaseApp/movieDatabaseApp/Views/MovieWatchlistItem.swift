@@ -33,7 +33,7 @@ struct MovieWatchlistItem: View {
                    Text(movieDetails.title)
                         .font(.subheadline)
                         .lineLimit(1)
-                        .padding(10)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
                     ZStack {
                         Rectangle()
