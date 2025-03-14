@@ -98,6 +98,12 @@ struct BackdropMovieCarousel: View {
         if let genreRatio = divideArrays(firstArray: allGenres, secondArray: likedGenres) {
             // Step 2: Filter genres above the threshold
             genresAboveThreshold = filterAboveThreshold(result: genreRatio, threshold: threshold)
+            
+            // Step 3: Sort the filtered genres by their value in descending order
+            let topThreeGenres = genresAboveThreshold.sorted { genreRatio[$0]! > genreRatio[$1]! }.prefix(3)
+            
+            // Step 4: Update the genresAboveThreshold with the top 3 genres
+            genresAboveThreshold = Array(topThreeGenres)
         }
         // For debugging
         print("Genres Above Threshold: \(genresAboveThreshold)")

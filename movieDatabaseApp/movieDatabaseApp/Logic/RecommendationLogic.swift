@@ -46,5 +46,3 @@ func filterAboveThreshold(result: [Int: Double], threshold: Double) -> [Int] {
 }
 
 
-//
-//
