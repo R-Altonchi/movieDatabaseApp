@@ -14,8 +14,8 @@ struct RecommendationView: View {
     @Query private var watchlistMovies: [MovieEntity]
     @Query private var users: [User]
     
-    @State private var likedGenres: [Int] = []
-    @State private var allGenres: [Int] = []
+    @State private(set) var likedGenres: [Int] = []
+    @State private(set) var allGenres: [Int] = []
     @State private var genresAboveThreshold: [Int] = []
     
     @State var recMovieAmount = 5
@@ -71,21 +71,16 @@ struct RecommendationView: View {
         if let user = users.first, let watchlist = user.watchlist {
             let likedMovies = watchlist.movies.filter { $0.isLiked }
             
-            await withTaskGroup(of: Void.self) { group in
                 for movie in likedMovies {
-                    group.addTask {
-                        await viewModel.fetchMovieDetails(movieId: movie.id)
+                    await viewModel.fetchMovieDetails(movieId: movie.id)
                         
-                        if let movieDetail = await viewModel.movieDetail {
+                        if let movieDetail = viewModel.movieDetail {
                             if let genres = movieDetail.genres {
                                 genreIds.append(contentsOf: genres.map { $0.id })
                             }
                         }
                     }
                 }
-            }
-        }
-        
         likedGenres = genreIds
     }
 
@@ -93,20 +88,16 @@ struct RecommendationView: View {
         var genreIds: [Int] = []
         
         if let user = users.first, let watchlist = user.watchlist {
-            await withTaskGroup(of: Void.self) { group in
-                for movie in watchlist.movies {
-                    group.addTask {
+            for movie in watchlist.movies {
                         await viewModel.fetchMovieDetails(movieId: movie.id)
                         
-                        if let movieDetail = await viewModel.movieDetail {
+                        if let movieDetail = viewModel.movieDetail {
                             if let genres = movieDetail.genres {
                                 genreIds.append(contentsOf: genres.map { $0.id })
                             }
                         }
                     }
                 }
-            }
-        }
         allGenres = genreIds
     }
 
