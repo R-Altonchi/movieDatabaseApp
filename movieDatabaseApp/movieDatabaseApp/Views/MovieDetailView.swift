@@ -24,13 +24,9 @@ struct MovieDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var watchlistMovies: [MovieEntity]
     @Query private var users: [User]
-    @Query private var movieEntities: [MovieEntity]
     
-    
-   @State private var isLiked: Bool = false
-    // to toggle between addToWatchlist buttons
-        private var isInWatchlist: Bool {
-        watchlistMovies.contains { $0.id == movieId }
+    private var isInWatchlist: Bool {
+    watchlistMovies.contains { $0.id == movieId }
 }
     
     
@@ -75,11 +71,12 @@ struct MovieDetailView: View {
                             .buttonStyle(PlainButtonStyle())
                             
                             Button {
-                                toggleLike(movie: movie) // Call toggleLike with the movie to update the like status
-                            } label: {
-                                // Fetch the isLiked status from the watchlistMovies or other source by movie.id
                                 let movieEntity = watchlistMovies.first(where: { $0.id == movie.id })
-                                let isLiked = movieEntity?.isLiked ?? false // Use the isLiked status from the MovieEntity or false if not found
+                                movieEntity?.isLiked.toggle()
+                            } label: {
+
+                                let movieEntity = watchlistMovies.first(where: { $0.id == movie.id })
+                                let isLiked = movieEntity?.isLiked ?? false
                                 
                                 Image(systemName: isLiked ? "star.fill" : "star")
                                     .font(.system(size: 25))
@@ -145,26 +142,6 @@ struct MovieDetailView: View {
                 print("Added movie \(movie.title) to watchlist")
             }
             modelContext.insert(movieEntity)
-        }
-    }
-    
-    private func toggleLike(movie: Movie) {
-        isLiked.toggle()
-        print("Movie is \(isLiked ? "liked" : "unliked")")
-        
-        if let movieEntity = watchlistMovies.first(where: { $0.id == movie.id }) {
-            if let user = users.first, let watchlist = user.watchlist {
-                watchlist.movies.removeAll { $0.id == movie.id }
-                modelContext.delete(movieEntity)
-                print("Removed movie \(movie.title) from watchlist")
-            }
-            let updatedMovieEntity = MovieEntity(id: movie.id, isLiked: isLiked)
-            
-            if let user = users.first, let watchlist = user.watchlist {
-                watchlist.movies.append(updatedMovieEntity)
-                modelContext.insert(updatedMovieEntity)
-                print("Added movie \(movie.title) to watchlist with liked status: \(isLiked)")
-            }
         }
     }
 }

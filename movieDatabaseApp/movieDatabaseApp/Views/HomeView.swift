@@ -17,7 +17,7 @@ struct HomeView: View{
             ScrollView(.vertical){
                 VStack{
                     RecommendationView()
-                    BackdropMovieCarousel(title: "Top rated", movies: viewModel.topRatedMovies)
+                    MovieCarousel(title: "Top rated", movies: viewModel.topRatedMovies)
                     
                     MovieCarousel(title: "Upcoming", movies: viewModel.upcomingMovies)
                     MovieCarousel(title: "Popular", movies: viewModel.popularMovies)
