@@ -18,12 +18,12 @@ struct HomeView: View{
                 VStack{
                     BackdropMovieCarousel(title: "Recommended for You")
                     MovieCarousel(title: "Top rated", movies: viewModel.topRatedMovies)
-                    
+        
                     MovieCarousel(title: "Upcoming", movies: viewModel.upcomingMovies)
                     MovieCarousel(title: "Popular", movies: viewModel.popularMovies)
                 }
             }
-            .padding(.vertical)
+            .padding(.vertical) // space between home and carousel
             .navigationTitle("Home")
             .navigationDestination(for:Movie.self) {movie in
                 MovieDetailView(movieId: movie.id)

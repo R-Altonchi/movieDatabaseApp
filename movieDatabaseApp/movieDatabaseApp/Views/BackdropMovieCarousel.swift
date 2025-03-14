@@ -25,7 +25,7 @@ struct BackdropMovieCarousel: View {
         VStack(alignment: .leading) {
             Text(title)
                 .font(.headline)
-                .foregroundColor(Color.gray)
+                .foregroundColor(Color.white)
             Text("Based on your recent likes")
                 .font(.footnote)
                 .foregroundColor(Color.gray)

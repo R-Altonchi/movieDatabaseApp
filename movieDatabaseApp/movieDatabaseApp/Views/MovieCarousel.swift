@@ -20,7 +20,7 @@ struct MovieCarousel: View {
         VStack(alignment: .leading, spacing: 20){
             Text(title)
                 .font(.headline)
-                .foregroundColor(Color.gray)
+                .foregroundColor(Color.white)
             
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack {
