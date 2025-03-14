@@ -30,23 +30,18 @@ struct BackdropMovieCarousel: View {
                 .font(.footnote)
                 .foregroundColor(Color.gray)
             
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack {
-                    ForEach(movies, id: \.id) { movie in
-                        NavigationLink(value: movie) {
-                            BackdropCarouselImage(movie: movie)
-                                .shadow(radius: 5, x: 5, y: 5)
-                                .scrollTransition { content, phase in
-                                    content
-                                        .opacity(phase.isIdentity ? 1 : 0.4)
-                                        .scaleEffect(y: phase.isIdentity ? 1 : 0.7)
-                                }
-                        }
-                        .buttonStyle(PlainButtonStyle())
-                        .foregroundColor(Color.gray.opacity(0.7))
+            TabView {
+                ForEach(movies, id: \.id) { movie in
+                    NavigationLink(value: movie) {
+                        BackdropCarouselImage(movie: movie)
+                            .shadow(radius: 5, x: 5, y: 5)
                     }
+                    .buttonStyle(PlainButtonStyle())
+                    .foregroundColor(Color.gray.opacity(0.7))
                 }
             }
+            .tabViewStyle(PageTabViewStyle(indexDisplayMode: .always)) // Add dots for pagination
+            .frame(height: 250)
         }
         .onAppear {
             // Automatically call the functions when the view appears
