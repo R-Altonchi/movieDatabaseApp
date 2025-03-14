@@ -27,30 +27,36 @@ struct RecommendationView: View {
             if !viewModel.movieRecList.isEmpty {
                 TabView{
                     ForEach(viewModel.movieRecList.prefix(recMovieAmount), id: \.id) { movie in
-                        AsyncImage(url: URL(string: "https://image.tmdb.org/t/p/w500\(movie.backdropPath ?? "")")) { image in
-                            image
-                                .resizable()
-                                            .scaledToFill()
-                                            .aspectRatio(3/2, contentMode: .fit)
-                                            .frame(width: 500, height: 500)
-                                            .cornerRadius(10)
-                        } placeholder: {
-                            ZStack {
-                                Rectangle()
-                                    .fill(Color.gray.opacity(0.3))
+                        NavigationLink(value: movie){
+                            
+                            AsyncImage(url: URL(string: "https://image.tmdb.org/t/p/w500\(movie.backdropPath ?? "")")) { image in
+                                image
+                                    .resizable()
+                                    .scaledToFill()
+                                    .aspectRatio(3/2, contentMode: .fit)
                                     .frame(width: 500, height: 500)
                                     .cornerRadius(10)
-                                ProgressView("Loading image")
-                                    .font(.system(size: 10))
+                            }
+                            
+                            placeholder: {
+                                ZStack {
+                                    Rectangle()
+                                        .fill(Color.gray.opacity(0.3))
+                                        .frame(width: 500, height: 500)
+                                        .cornerRadius(10)
+                                    ProgressView("Loading image")
+                                        .font(.system(size: 10))
+                                }
                             }
                         }
-                        
                     }
                 }
                 .tabViewStyle(PageTabViewStyle(indexDisplayMode: .never)) // Left-right sliding effect
                 .frame(height: 400)
             }
+            
         }
+
                 .onAppear {
                     // Automatically call the functions when the view appears
                     Task {
@@ -60,9 +66,8 @@ struct RecommendationView: View {
                         await viewModel.fetchMoviesByGenres(genreIds: genresAboveThreshold) // Fetch movies based on the genres above the threshold
                     }
                 }
-                .navigationDestination(for: Int.self) { movieId in // Use Int.self for movieId
-                    MovieDetailView(movieId: movieId) // Pass movieId to MovieDetailView
-                }
+        
+
     }
 
     private func getAllGenresFromLikedMovies() async {
