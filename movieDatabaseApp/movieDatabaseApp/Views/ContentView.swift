@@ -12,12 +12,11 @@ struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var users: [User]
     @State private var textInput = ""
-    @State private var usernameExist = false
     @State var viewModel = MovieViewModel()
     
     
     var body: some View {
-        if usernameExist{
+        if !users.isEmpty{
             TabView {
                 
                 NavigationStack {
@@ -41,12 +40,7 @@ struct ContentView: View {
                 }
             }
         } else {
-            EnterUserView(textInput: $textInput, usernameExist: $usernameExist)
-                .onAppear {
-                    if !users.isEmpty {
-                        usernameExist = true
-                    }
-                }
+            EnterUserView(textInput: $textInput)
         }
         
     }

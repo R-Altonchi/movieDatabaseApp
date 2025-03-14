@@ -13,7 +13,6 @@ import SwiftUI
 struct EnterUserView: View {
     
     @Binding var textInput: String
-    @Binding var usernameExist: Bool
     @State private var showingTermsAndConditions = false
     @Environment(\.modelContext) private var modelContext
     
@@ -39,7 +38,6 @@ struct EnterUserView: View {
                     let newUser = User(name: textInput)
                     modelContext.insert(newUser)
                     textInput = ""
-                    usernameExist = true
                     print("New user created: \(newUser.name), Watchlist ID: \(newUser.watchlist?.id ?? UUID())")
                     
                 }
