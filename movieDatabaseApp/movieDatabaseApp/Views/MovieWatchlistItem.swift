@@ -24,6 +24,9 @@ struct MovieWatchlistItem: View {
                             .scaledToFill()
                             .frame(width: 200, height: 120)
                             .cornerRadius(10)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 10)
+                                    .stroke(Color.gray.opacity(0.3), lineWidth: 1))
                     } placeholder: {
                         //error if this is deleted
                     }
