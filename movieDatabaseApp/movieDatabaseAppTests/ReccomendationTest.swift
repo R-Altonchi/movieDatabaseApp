@@ -93,5 +93,26 @@ struct ReccomendationTest {
             XCTAssertEqual(filtered, expectedOutput, "All elements should be included when above the threshold.")
         }
 
+    @Test("Combined test: Counting, Dividing, and Filtering")
+    func testCombinedCountingDividingAndFiltering() {
+        let firstArray = [1, 2, 2, 3]
+        let secondArray = [2, 3, 4]
+        let result = countElements(arr: firstArray)
+        
+        if let divideResult = divideArrays(firstArray: firstArray, secondArray: secondArray){
+            
+            let threshold: Double = 2.0
+            let filteredResult = filterAboveThreshold(result: divideResult, threshold: threshold)
+            
+            let expectedCount = [1: 1, 2: 2, 3: 1]
+            let expectedDivide = [2: 1.0, 3: 1.0, 4: 0.0]
+            let expectedFiltered = [2, 3]
+            
+            XCTAssertEqual(result, expectedCount, "Element counts are incorrect.")
+            XCTAssertEqual(divideResult, expectedDivide, "The division result is incorrect.")
+            XCTAssertEqual(filteredResult, expectedFiltered, "The filtered result is incorrect after combining the operations.")
+        }
+      
+    }
 
 }
