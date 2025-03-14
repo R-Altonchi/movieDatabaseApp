@@ -12,7 +12,7 @@
 // -- LINKS BELOW FOR BUTTONS -
 // hackingwithswift.com/quick-start/swiftui/how-to-create-a-tappable-button
 // hackingwithswift.com/books/ios-swiftui/buttons-and-images
-// 
+//
 // implementing show more/show less chatgpt.com/share/67c97f01-3d00-8010-92bb-1402abb82bb0
 
     import SwiftUI
@@ -29,14 +29,16 @@ struct MovieDetailView: View {
     watchlistMovies.contains { $0.id == movieId }
 }
     
-    
-    
-    
+    @State private var isLoading = true // State to track if data is being loaded
     
     var body: some View {
         ScrollView {
             
-            if let movie = viewModel.movieDetail {
+            if isLoading {
+                            ProgressView("Loading...")
+                                .progressViewStyle(CircularProgressViewStyle())
+                                .padding()
+            } else if let movie = viewModel.movieDetail {
                 ZStack(alignment: .leading) {
                     VStack(alignment: .leading){
                         AsyncImage(url: URL(string: "https://image.tmdb.org/t/p/w500\(movie.backdropPath ?? "")")) { image in
@@ -74,7 +76,6 @@ struct MovieDetailView: View {
                                 let movieEntity = watchlistMovies.first(where: { $0.id == movie.id })
                                 movieEntity?.isLiked.toggle()
                             } label: {
-
                                 let movieEntity = watchlistMovies.first(where: { $0.id == movie.id })
                                 let isLiked = movieEntity?.isLiked ?? false
                                 
@@ -100,7 +101,7 @@ struct MovieDetailView: View {
                         
                         Text("Starring: ")
                             .padding(.leading, 20)
-                        Text("\(movie.cast?.map { $0.name }.joined(separator: ", ") ?? "N/A")")
+                        Text("\(movie.cast?.prefix(5).map { $0.name }.joined(separator: ", ") ?? "N/A")")
                             .padding(.leading, 20)
                         
                         if !directors.isEmpty {
@@ -119,6 +120,7 @@ struct MovieDetailView: View {
         .edgesIgnoringSafeArea(.top)
         .task {
             await viewModel.fetchFullMovieDetails(movieId: movieId)
+            isLoading = false
         }
         
     }
