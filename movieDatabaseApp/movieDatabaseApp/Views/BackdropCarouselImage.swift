@@ -5,6 +5,7 @@
 //  Created by Nicole Chiu on 2025-02-19.
 //
 //  can use enum cases with AsyncImage too but placeholder cleaner?
+//  line 24 from deepseek 
 
 import SwiftUI
 
@@ -19,11 +20,8 @@ struct BackdropCarouselImage: View {
                     image
                         .resizable()
                         .scaledToFill()
-                        .frame(width: 350, height: 200)
-                        .cornerRadius(10)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 10)
-                                .stroke(Color.gray.opacity(0.3), lineWidth: 1))
+                        .frame(maxWidth: .infinity)
+                        .aspectRatio(16/9, contentMode: .fit)
                 } placeholder: {
                     ZStack{
                         Rectangle()
