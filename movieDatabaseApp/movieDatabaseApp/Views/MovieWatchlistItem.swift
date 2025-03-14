@@ -22,7 +22,7 @@ struct MovieWatchlistItem: View {
                         image
                             .resizable()
                             .scaledToFill()
-                            .frame(width: 200, height: 120)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                             .cornerRadius(10)
                             .overlay(
                                 RoundedRectangle(cornerRadius: 10)
@@ -33,7 +33,6 @@ struct MovieWatchlistItem: View {
                    Text(movieDetails.title)
                         .font(.subheadline)
                         .lineLimit(1)
-                        .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
                     ZStack {
                         Rectangle()
