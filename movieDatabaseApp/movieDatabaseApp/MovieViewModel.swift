@@ -19,7 +19,7 @@ class MovieViewModel {
     private(set) var topRatedMovies: [Movie] = []
     private(set) var movieDetail: Movie?
     private(set) var movieRecList: [Movie] = []
-
+    
     var searchResults: [Movie] = []
     var searchQuery: String = ""
     
@@ -98,7 +98,7 @@ class MovieViewModel {
             print("Error fetching movie details")
         }
     }
-
+    
     func fetchMoviesByGenres(genreIds: [Int]) async {
         let apiKey = getAPIKey()
         // Join genre IDs with commas to pass to the API
@@ -158,12 +158,12 @@ class MovieViewModel {
         }
     }
     
-
+    
     func fetchFullMovieDetails(movieId: Int) async {
         await fetchMovieDetails(movieId: movieId)
         await fetchMovieCredits(movieId: movieId)
     }
-
+    
     
     func searchMovies(query: String) {
         // info.plist

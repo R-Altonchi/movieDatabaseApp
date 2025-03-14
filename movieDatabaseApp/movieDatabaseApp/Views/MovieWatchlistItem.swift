@@ -30,7 +30,7 @@ struct MovieWatchlistItem: View {
                     } placeholder: {
                         //error if this is deleted
                     }
-                   Text(movieDetails.title)
+                    Text(movieDetails.title)
                         .font(.subheadline)
                         .lineLimit(1)
                 } else {

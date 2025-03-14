@@ -16,24 +16,24 @@ struct BackdropCarouselImage: View {
     var body: some View {
         VStack(alignment: .leading) {
             
-                AsyncImage(url: URL(string: "https://image.tmdb.org/t/p/w500\(movie.backdropPath ?? "")")) { image in
-                    image
-                        .resizable()
-                        .scaledToFill()
-                        .frame(maxWidth: .infinity)
-                        .aspectRatio(16/9, contentMode: .fit)
-                } placeholder: {
-                    ZStack{
-                        Rectangle()
-                            .fill(Color.gray.opacity(0.3))
-                            .frame(width: 350, height: 200)
-                            .cornerRadius(10)
-                            ProgressView("Loading image")
-                            .font(.system(size:12))
-                        
-                    }
+            AsyncImage(url: URL(string: "https://image.tmdb.org/t/p/w500\(movie.backdropPath ?? "")")) { image in
+                image
+                    .resizable()
+                    .scaledToFill()
+                    .frame(maxWidth: .infinity)
+                    .aspectRatio(16/9, contentMode: .fit)
+            } placeholder: {
+                ZStack{
+                    Rectangle()
+                        .fill(Color.gray.opacity(0.3))
+                        .frame(width: 350, height: 200)
+                        .cornerRadius(10)
+                    ProgressView("Loading image")
+                        .font(.system(size:12))
+                    
                 }
-                
+            }
+            
             
             Text(movie.title)
                 .font(.subheadline)

@@ -16,7 +16,7 @@ struct movieDatabaseAppApp: App {
             Watchlist.self
         ])
         let modelConfiguration = ModelConfiguration(schema: schema,
-        isStoredInMemoryOnly: false)
+                                                    isStoredInMemoryOnly: false)
         
         do {
             return try ModelContainer(for:schema, configurations: [modelConfiguration])

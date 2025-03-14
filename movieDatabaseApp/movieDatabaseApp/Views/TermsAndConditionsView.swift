@@ -13,11 +13,11 @@ struct TermsAndConditionsView: View {
         ZStack {
             Color.black
                 .ignoresSafeArea()
-        
-                VStack() {
-                    Text("don't use our search function in front of kids pls")
-                        .foregroundColor(.white)
-                        .multilineTextAlignment(.center)
+            
+            VStack() {
+                Text("don't use our search function in front of kids pls")
+                    .foregroundColor(.white)
+                    .multilineTextAlignment(.center)
             }
         }
     }

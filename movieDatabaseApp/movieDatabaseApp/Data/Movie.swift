@@ -23,24 +23,3 @@ struct Movie: Decodable, Hashable {
     var crew: [Crew]?
     
 }
-
-  
-    
-/*    init(id: Int, title: String, posterPath: String?, backdropPath: String?,
-            originalTitle: String = "Unknown", voteAverage: Double = 0.0,
-         overview: String? = nil, popularity: Double = 0.0, releaseDate: String = "N/A") {
-        self.id = id
-        self.title = title
-        self.posterPath = posterPath
-        self.backdropPath = backdropPath
-        self.originalTitle = originalTitle
-        self.voteAverage = voteAverage
-        self.overview = overview
-        self.popularity = popularity
-        self.releaseDate = releaseDate
-    }
-    
-    var isWatched: Bool {
-        return MovieViewModel.shared.getWatchedMovies().contains(self.id)
-}
-*/

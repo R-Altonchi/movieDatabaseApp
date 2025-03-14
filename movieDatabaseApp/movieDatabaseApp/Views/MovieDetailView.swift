@@ -15,8 +15,8 @@
 //
 // implementing show more/show less chatgpt.com/share/67c97f01-3d00-8010-92bb-1402abb82bb0
 
-    import SwiftUI
-    import SwiftData
+import SwiftUI
+import SwiftData
 
 struct MovieDetailView: View {
     let movieId: Int
@@ -26,8 +26,8 @@ struct MovieDetailView: View {
     @Query private var users: [User]
     
     private var isInWatchlist: Bool {
-    watchlistMovies.contains { $0.id == movieId }
-}
+        watchlistMovies.contains { $0.id == movieId }
+    }
     
     @State private var isLoading = true // State to track if data is being loaded
     
@@ -35,9 +35,9 @@ struct MovieDetailView: View {
         ScrollView {
             
             if isLoading {
-                            ProgressView("Loading...")
-                                .progressViewStyle(CircularProgressViewStyle())
-                                .padding()
+                ProgressView("Loading...")
+                    .progressViewStyle(CircularProgressViewStyle())
+                    .padding()
             } else if let movie = viewModel.movieDetail {
                 ZStack(alignment: .leading) {
                     VStack(alignment: .leading){
