@@ -31,7 +31,8 @@ struct WatchlistView: View {
                 }
             }
             .navigationTitle("Watchlist")
-                        
+            .buttonStyle(PlainButtonStyle())
+            .foregroundColor(Color.gray.opacity(0.7))
                     }
                 }
             }
