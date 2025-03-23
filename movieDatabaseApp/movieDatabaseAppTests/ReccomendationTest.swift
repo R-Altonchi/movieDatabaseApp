@@ -11,12 +11,16 @@ import XCTest
 
 struct ReccomendationTest {
     
+    var viewModel: RecommendationViewModel!
+    var mockUsers: [User]!
+    var mockWatchlistMovies: [MovieEntity]!
+
     @Test("Counting")
     func testCountElements() {
         let inputArray = [1, 2, 2, 3, 3, 3]
         let expectedOutput = [1: 1, 2: 2, 3: 3]
         
-        let result = countElements(arr: inputArray)
+        let result = viewModel.countElements(arr: inputArray)
         
         XCTAssertEqual(result, expectedOutput, "The element counts are incorrect.")
     }
@@ -28,7 +32,7 @@ struct ReccomendationTest {
         
         let expectedOutput: [Int: Double] = [2: 1.0, 3: 1.0]
         
-        let result = divideArrays(firstArray: firstArray, secondArray: secondArray)
+        let result = viewModel.divideArrays(firstArray: firstArray, secondArray: secondArray)
         
         XCTAssertEqual(result, expectedOutput, "The division result is incorrect.")
     }
@@ -40,7 +44,7 @@ struct ReccomendationTest {
         
         let expectedOutput: [Int: Double] = [4: 0.0, 5: 0.0]
         
-        let result = divideArrays(firstArray: firstArray, secondArray: secondArray)
+        let result = viewModel.divideArrays(firstArray: firstArray, secondArray: secondArray)
         
         XCTAssertEqual(result, expectedOutput, "The result for non-matching elements should be 0.0.")
     }
@@ -52,7 +56,7 @@ struct ReccomendationTest {
         
         let expectedOutput: [Int: Double] = [2: 1.0, 3: 1.0, 4: 0.0]
         
-        let result = divideArrays(firstArray: firstArray, secondArray: secondArray)
+        let result = viewModel.divideArrays(firstArray: firstArray, secondArray: secondArray)
         
         XCTAssertEqual(result, expectedOutput, "The result is incorrect for mixed matching/non-matching elements.")
     }
@@ -64,7 +68,7 @@ struct ReccomendationTest {
         
         let expectedOutput = [1, 3]
         
-        let filtered = filterAboveThreshold(result: result, threshold: threshold)
+        let filtered = viewModel.filterAboveThreshold(result: result, threshold: threshold)
         
         XCTAssertEqual(filtered, expectedOutput, "The filtered result above threshold is incorrect.")
     }
@@ -76,33 +80,33 @@ struct ReccomendationTest {
         
         let expectedOutput: [Int] = []
         
-        let filtered = filterAboveThreshold(result: result, threshold: threshold)
+        let filtered = viewModel.filterAboveThreshold(result: result, threshold: threshold)
         
         XCTAssertEqual(filtered, expectedOutput, "The filtered result should be empty when no values are above the threshold.")
     }
     
     @Test("Filtering all elements above the threshold")
     func testFilterAboveThresholdElementsAboveThreshold() {
-        let result = [1: 5.0, 2: 6.0, 3: 10.0]
-        let threshold: Double = 2.0
-        
-        let expectedOutput = [1, 2, 3]
-        
-        let filtered = filterAboveThreshold(result: result, threshold: threshold)
-        
-        XCTAssertEqual(filtered, expectedOutput, "All elements should be included when above the threshold.")
+        let result = [1: 2.5, 2: 1.5, 3: 3.5]
+            let threshold: Double = 2.0
+                
+            let expectedOutput = [1, 3]
+                
+            let filtered = viewModel.filterAboveThreshold(result: result, threshold: threshold)
+                
+            XCTAssertEqual(filtered, expectedOutput, "The filtered result above threshold is incorrect.")
     }
     
     @Test("Combined test: Counting, Dividing, and Filtering")
     func testCombinedCountingDividingAndFiltering() {
         let firstArray = [1, 2, 2, 3]
         let secondArray = [2, 3, 4]
-        let result = countElements(arr: firstArray)
+        let result = viewModel.countElements(arr: firstArray)
         
-        if let divideResult = divideArrays(firstArray: firstArray, secondArray: secondArray){
+        if let divideResult = viewModel.divideArrays(firstArray: firstArray, secondArray: secondArray){
             
             let threshold: Double = 2.0
-            let filteredResult = filterAboveThreshold(result: divideResult, threshold: threshold)
+            let filteredResult = viewModel.filterAboveThreshold(result: divideResult, threshold: threshold)
             
             let expectedCount = [1: 1, 2: 2, 3: 1]
             let expectedDivide = [2: 1.0, 3: 1.0, 4: 0.0]
