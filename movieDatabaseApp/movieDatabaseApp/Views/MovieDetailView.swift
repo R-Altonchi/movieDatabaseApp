@@ -64,9 +64,10 @@ struct MovieDetailView: View {
                             
                             Spacer()
                             Button {
+                                
                                 toggleWatchlist(movie: movie)
                             } label: {
-                                Image(systemName: isInWatchlist ? "checkmark.circle.fill" : "plus.circle")
+                                Image(systemName: watchlistMovies.contains { $0.id == movieId } ? "checkmark.circle.fill" : "plus.circle")
                                     .font(.system(size: 25))
                                     .foregroundColor(.gray)
                             }

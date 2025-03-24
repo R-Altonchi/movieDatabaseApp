@@ -15,20 +15,20 @@ class RecommendationViewModel{
     private(set) var allGenres: [Int] = []
     private(set) var genresAboveThreshold: [Int] = []
     private(set) var movies: [Movie] = []
-    private(set) var watchlistMovies: [MovieEntity]
-    private(set) var users: [User]
-    
-    
-    private var viewModel = MovieViewModel()
+
     
     init(){
-        self.users = []
-        self.watchlistMovies = []
+
     }
+    
+    func setAllGenres(watched: [Int]){
+        allGenres = watched
+    }
+    func setLikedGenres(liked: [Int]){
+        likedGenres = liked
+    }
+    
     func processGenres() async {
-        
-        await getAllGenresFromWatchlist()
-        await getAllGenresFromLikedMovies()
         
         let threshold: Double = 0.5
         // Step 1: Divide the arrays (likedGenresCount / allGenresCount)
@@ -45,47 +45,10 @@ class RecommendationViewModel{
         // For debugging
         print("Genres Above Threshold: \(genresAboveThreshold)")
     }
-    func getRecommendedMovies() async -> [Movie]{
-        await viewModel.fetchMoviesByGenres(genreIds: genresAboveThreshold)
-        print("!!!THE TOP GENRES ARE \(genresAboveThreshold)!!!")
-        print("!!Getting Recommended Movies!!")
-        return viewModel.movieRecList
+    func getRecommendedMovies()  -> [Int]{
+         return genresAboveThreshold
     }
-    func getAllGenresFromLikedMovies() async {
-        var genreIds: [Int] = []
-        
-        if let user = users.first, let watchlist = user.watchlist {
-            let likedMovies = watchlist.movies.filter { $0.isLiked }
-            
-            for movie in likedMovies {
-                await viewModel.fetchMovieDetails(movieId: movie.id)
-                
-                if let movieDetail = viewModel.movieDetail {
-                    if let genres = movieDetail.genres {
-                        genreIds.append(contentsOf: genres.map { $0.id })
-                    }
-                }
-            }
-        }
-        likedGenres = genreIds
-    }
-    func getAllGenresFromWatchlist() async {
-        var genreIds: [Int] = []
-        
-        if let user = users.first, let watchlist = user.watchlist {
-            for movie in watchlist.movies {
-                await viewModel.fetchMovieDetails(movieId: movie.id)
-                
-                if let movieDetail = viewModel.movieDetail {
-                    if let genres = movieDetail.genres {
-                        genreIds.append(contentsOf: genres.map { $0.id })
-                    }
-                }
-            }
-        }
-        allGenres = genreIds
-    }
-
+    
     func divideArrays(firstArray: [Int], secondArray: [Int]) -> [Int: Double]? {
         let firstArrayCount = countElements(arr: firstArray)
         let secondArrayCount = countElements(arr: secondArray)
@@ -123,8 +86,5 @@ class RecommendationViewModel{
         
         return numbersAboveThreshold
     }
-    func setData(users: [User], watchlistMovies: [MovieEntity]){
-        self.users = users
-        self.watchlistMovies = watchlistMovies
-    }
+
 }
