@@ -25,7 +25,11 @@ class RecommendationViewModel{
         self.users = []
         self.watchlistMovies = []
     }
-    func processGenres() {
+    func processGenres() async {
+        
+        await getAllGenresFromWatchlist()
+        await getAllGenresFromLikedMovies()
+        
         let threshold: Double = 0.5
         // Step 1: Divide the arrays (likedGenresCount / allGenresCount)
         if let genreRatio = divideArrays(firstArray: allGenres, secondArray: likedGenres) {

@@ -38,16 +38,14 @@ struct BackdropMovieCarousel: View {
             .tabViewStyle(PageTabViewStyle(indexDisplayMode: .always)) // Add dots for pagination
             .frame(height: 250)
         }
-        .onAppear {
+        .refreshable() {
             recommendationViewModel.setData(users: users, watchlistMovies: watchlistMovies)
-            recommendationViewModel.processGenres()
             Task {
-                await recommendationViewModel.getAllGenresFromLikedMovies()
-                await recommendationViewModel.getAllGenresFromWatchlist()
+                await recommendationViewModel.processGenres()
                 movies = await recommendationViewModel.getRecommendedMovies()
             }
         }
-        VStack{}
+
     }
 }
 

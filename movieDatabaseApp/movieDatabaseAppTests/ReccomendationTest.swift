@@ -11,10 +11,8 @@ import XCTest
 
 struct ReccomendationTest {
     
-    var viewModel: RecommendationViewModel!
-    var mockUsers: [User]!
-    var mockWatchlistMovies: [MovieEntity]!
-
+    var viewModel = RecommendationViewModel()
+    
     @Test("Counting")
     func testCountElements() {
         let inputArray = [1, 2, 2, 3, 3, 3]
