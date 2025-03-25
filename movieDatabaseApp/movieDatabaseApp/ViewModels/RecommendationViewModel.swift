@@ -21,13 +21,11 @@ class RecommendationViewModel{
 
     }
     
-    func setAllGenres(watched: [Int]){
+    func setAllGenres(watched: [Int], liked: [Int]){
         allGenres = watched
-    }
-    func setLikedGenres(liked: [Int]){
         likedGenres = liked
     }
-    
+
     func processGenres() async {
         
         let threshold: Double = 0.5

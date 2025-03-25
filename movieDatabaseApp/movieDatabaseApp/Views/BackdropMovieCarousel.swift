@@ -10,7 +10,7 @@ import SwiftData
 
 struct BackdropMovieCarousel: View {
     let title: String
-    @Query private var watchlistMovies: [MovieEntity]
+    
     @Query private var users: [User]
     @State private var recommendationViewModel = RecommendationViewModel()
     @State private var viewModel = MovieViewModel()
@@ -41,9 +41,7 @@ struct BackdropMovieCarousel: View {
         }
         .onAppear() {
             Task {
-                await getAllGenresFromWatchlist()
-                await getAllGenresFromLikedMovies()
-                await recommendationViewModel.processGenres()
+                await getAllGenres()
                 await viewModel.fetchMoviesByGenres(genreIds: recommendationViewModel.getRecommendedMovies())
                 movies = viewModel.movieRecList
             }
@@ -51,39 +49,30 @@ struct BackdropMovieCarousel: View {
 
     }
     
-    private func getAllGenresFromLikedMovies() async {
-        var genreIds: [Int] = []
+    
+    private func getAllGenres() async {
+        
+        var watched: [Int] = []
+        var liked: [Int] = []
         
         if let user = users.first, let watchlist = user.watchlist {
-            let likedMovies = watchlist.movies.filter { $0.isLiked }
             
-            for movie in likedMovies {
-                await viewModel.fetchMovieDetails(movieId: movie.id)
-                
-                if let movieDetail = viewModel.movieDetail {
-                    if let genres = movieDetail.genres {
-                        genreIds.append(contentsOf: genres.map { $0.id })
-                    }
-                }
-            }
-        }
-        recommendationViewModel.setLikedGenres(liked: genreIds)
-    }
-    private func getAllGenresFromWatchlist() async {
-        var genreIds: [Int] = []
-        
-        if let user = users.first, let watchlist = user.watchlist {
+            //first watched
             for movie in watchlist.movies {
                 await viewModel.fetchMovieDetails(movieId: movie.id)
                 
                 if let movieDetail = viewModel.movieDetail {
                     if let genres = movieDetail.genres {
-                        genreIds.append(contentsOf: genres.map { $0.id })
+                        watched.append(contentsOf: genres.map { $0.id })
+                        if movie.isLiked {
+                            liked.append(contentsOf: genres.map { $0.id })
+                        }
                     }
                 }
             }
         }
-        recommendationViewModel.setAllGenres(watched: genreIds)
+        recommendationViewModel.setAllGenres(watched: watched, liked: liked)
+        await recommendationViewModel.processGenres()
     }
 }
 
